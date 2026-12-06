@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spin this wheel · Pilih</title>
+<meta name="description" content="Someone shared a decision wheel with you. Spin it here, or open it in the free Pilih app.">
+<meta property="og:title" content="Spin this wheel · Pilih">
+<meta property="og:description" content="A friend shared a decision wheel with you. Tap to spin it.">
+<meta name="theme-color" content="#6C4DFF">
+<!--
+  Shared wheels from the Pilih app (com.menu.my.pilih). The wheel travels in the part of the link
+  after "#", which browsers never send to a web server: this page decodes it and draws it locally.
+  Format (keep in step with Pilih/app/src/main/java/com/menu/my/pilih/data/WheelLink.kt):
+  base64url, no padding, of UTF-8 JSON {"v":1,"n":"<name>","o":["<option>", ...]}.
+-->
+<style>
+  :root { --bg: #FFF7EE; --card: #ffffff; --text: #1D1A24; --muted: #4A4458; --primary: #6C4DFF;
+          --on-primary: #ffffff; --rule: #E8DDEB; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #16131C; --card: #221E2A; --text: #ECE6F0; --muted: #B9B0C6; --primary: #B8A6FF;
+            --on-primary: #22005D; --rule: #3A3346; }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body { font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "PingFang SC", sans-serif;
+         min-height: 100vh; display: flex; justify-content: center; }
+  main { width: 100%; max-width: 480px; padding: 20px 16px 40px; display: flex; flex-direction: column;
+         align-items: center; gap: 14px; }
+  .brand { align-self: stretch; display: flex; align-items: center; gap: 8px; color: var(--primary);
+           font-weight: 700; font-size: 1.1rem; }
+  h1 { margin: 0; font-size: 1.5rem; text-align: center; overflow-wrap: anywhere; }
+  .count { margin: -8px 0 0; color: var(--muted); }
+  .stage { position: relative; width: min(100%, 420px); aspect-ratio: 1; }
+  canvas { width: 100%; height: 100%; display: block; cursor: pointer; touch-action: manipulation; }
+  .pointer { position: absolute; left: 50%; top: -4px; transform: translateX(-50%); width: 0; height: 0;
+             border-left: 16px solid transparent; border-right: 16px solid transparent;
+             border-top: 30px solid var(--primary); filter: drop-shadow(0 2px 2px rgba(0,0,0,.25)); }
+  .result { min-height: 88px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; }
+  .result small { color: var(--muted); }
+  .chip { margin-top: 6px; padding: 8px 22px; border-radius: 24px; font-size: 1.5rem; font-weight: 600;
+          max-width: 100%; overflow-wrap: anywhere; }
+  button, .btn { appearance: none; border: 0; border-radius: 28px; min-height: 56px; padding: 0 28px;
+                 font: inherit; font-size: 1.15rem; font-weight: 600; cursor: pointer; text-decoration: none;
+                 display: inline-flex; align-items: center; justify-content: center; text-align: center; }
+  .spin { background: var(--primary); color: var(--on-primary); min-width: 200px; }
+  .spin:disabled { opacity: .5; cursor: default; }
+  .card { align-self: stretch; background: var(--card); border: 1px solid var(--rule); border-radius: 20px;
+          padding: 16px; display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+  .card p { margin: 0; color: var(--muted); }
+  .open { background: var(--primary); color: var(--on-primary); }
+  .get { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+  footer { color: var(--muted); font-size: .85rem; text-align: center; margin-top: 8px; }
+  footer a { color: var(--primary); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand" aria-hidden="true">◔ Pilih</div>
+  <h1 id="name">Spin this wheel</h1>
+  <p class="count" id="count"></p>
+
+  <div class="stage" id="stage">
+    <canvas id="wheel" width="840" height="840" aria-label="Wheel"></canvas>
+    <div class="pointer"></div>
+  </div>
+
+  <div class="result" id="result" aria-live="polite"><small id="hint"></small></div>
+  <button class="spin" id="spin" type="button"></button>
+
+  <div class="card">
+    <p id="pitch"></p>
+    <a class="btn open" id="open" hidden></a>
+    <a class="btn get" id="get"></a>
+  </div>
+
+  <footer><span id="private"></span><br><a href="../privacy-policy.html" id="privacy"></a></footer>
+</main>
+<script>
+(function () {
+  "use strict";
+  var PACKAGE = "com.menu.my.pilih";
+  var PLAY = "https://play.google.com/store/apps/details?id=" + PACKAGE +
+             "&referrer=" + encodeURIComponent("utm_source=shared_wheel&utm_medium=web");
+  var COLORS = ["#FF5A5F", "#FFB400", "#00A699", "#7B61FF", "#FF8A00", "#2EC4B6",
+                "#E71D73", "#3A86FF", "#8AC926", "#FF6FB5", "#1982C4", "#6A4C93"];
+  var MAX_OPTIONS = 40, MAX_OPTION = 40, MAX_NAME = 60;
+
+  var T = {
+    en: { title: "Spin this wheel", options: function (n) { return n + (n === 1 ? " option" : " options"); },
+          spin: "Spin!", again: "Spin again", hint: "Tap Spin or tap the wheel", spinning: "Round and round…",
+          says: "The wheel says", open: "Open in the Pilih app", get: "Get Pilih free on Google Play",
+          pitch: "Save this wheel and make your own in Pilih: spin wheel, spin the bottle, truth or dare, finger chooser, coin, dice and teams.",
+          broken: "This wheel link is cut off or damaged. Ask for it to be shared again.",
+          priv: "This wheel lives only in the link. Nothing was uploaded.", privacy: "Privacy policy" },
+    ms: { title: "Putar roda ini", options: function (n) { return n + " pilihan"; },
+          spin: "Putar!", again: "Putar lagi", hint: "Tekan Putar atau ketik roda", spinning: "Berpusing-pusing…",
+          says: "Roda kata", open: "Buka dalam aplikasi Pilih", get: "Dapatkan Pilih percuma di Google Play",
+          pitch: "Simpan roda ini dan buat roda sendiri dalam Pilih: putar roda, putar botol, jujur atau cabaran, pilih jari, syiling, dadu dan pasukan.",
+          broken: "Pautan roda ini terpotong atau rosak. Minta ia dikongsi semula.",
+          priv: "Roda ini hanya ada dalam pautan. Tiada apa-apa dimuat naik.", privacy: "Dasar privasi" },
+    id: { title: "Putar roda ini", options: function (n) { return n + " pilihan"; },
+          spin: "Putar!", again: "Putar lagi", hint: "Tekan Putar atau ketuk roda", spinning: "Berputar, berputar…",
+          says: "Kata roda", open: "Buka di aplikasi Pilih", get: "Dapatkan Pilih gratis di Google Play",
+          pitch: "Simpan roda ini dan buat rodamu sendiri di Pilih: putar roda, putar botol, truth or dare, pilih jari, koin, dadu, dan tim.",
+          broken: "Tautan roda ini terpotong atau rusak. Minta agar dibagikan lagi.",
+          priv: "Roda ini hanya ada di tautan. Tidak ada yang diunggah.", privacy: "Kebijakan privasi" },
+    zh: { title: "转动这个转盘", options: function (n) { return n + " 个选项"; },
+          spin: "转！", again: "再转一次", hint: "点“转”或点转盘", spinning: "转呀转…",
+          says: "转盘选中了", open: "在 Pilih App 中打开", get: "在 Google Play 免费下载 Pilih",
+          pitch: "在 Pilih 里保存这个转盘，也能做自己的：大转盘、转瓶子、真心话大冒险、手指选人、硬币、骰子和分组。",
+          broken: "这个转盘链接不完整或已损坏，请对方重新分享。",
+          priv: "转盘只存在于这个链接里，没有上传任何内容。", privacy: "隐私政策" },
+    pt: { title: "Gire esta roleta", options: function (n) { return n + (n === 1 ? " opção" : " opções"); },
+          spin: "Girar!", again: "Girar de novo", hint: "Toque em Girar ou na roleta", spinning: "Girando, girando…",
+          says: "A roleta diz", open: "Abrir no app Pilih", get: "Baixe o Pilih grátis no Google Play",
+          pitch: "Salve esta roleta e crie as suas no Pilih: roleta de decisão, gira a garrafa, verdade ou desafio, escolha do dedo, moeda, dados e times.",
+          broken: "Este link de roleta está cortado ou danificado. Peça para compartilharem de novo.",
+          priv: "Esta roleta existe só no link. Nada foi enviado.", privacy: "Política de privacidade" },
+    es: { title: "Gira esta ruleta", options: function (n) { return n + (n === 1 ? " opción" : " opciones"); },
+          spin: "¡Girar!", again: "Girar otra vez", hint: "Toca Girar o toca la ruleta", spinning: "Gira y gira…",
+          says: "La ruleta dice", open: "Abrir en la app Pilih", get: "Descarga Pilih gratis en Google Play",
+          pitch: "Guarda esta ruleta y crea las tuyas en Pilih: ruleta de decisiones, gira la botella, verdad o reto, elige un dedo, moneda, dados y equipos.",
+          broken: "Este enlace de ruleta está cortado o dañado. Pide que te lo compartan de nuevo.",
+          priv: "Esta ruleta solo existe en el enlace. No se ha subido nada.", privacy: "Política de privacidad" }
+  };
+  function pickLang() {
+    var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
+    for (var i = 0; i < langs.length; i++) {
+      var l = String(langs[i]).toLowerCase().split("-")[0];
+      if (l === "in") l = "id";
+      if (T[l]) return l;
+    }
+    return "en";
+  }
+  var lang = pickLang(), t = T[lang];
+  document.documentElement.lang = lang;
+
+  function $(id) { return document.getElementById(id); }
+
+  function decode(payload) {
+    try {
+      var b64 = payload.replace(/-/g, "+").replace(/_/g, "/").replace(/=+$/, "");
+      while (b64.length % 4) b64 += "=";
+      var bin = atob(b64), bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      var data = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+      if (!data || !Array.isArray(data.o)) return null;
+      var options = data.o.filter(function (o) { return typeof o === "string"; })
+        .map(function (o) { return o.replace(/\s+/g, " ").trim().slice(0, MAX_OPTION); })
+        .filter(function (o) { return o.length > 0; }).slice(0, MAX_OPTIONS);
+      if (options.length < 2) return null;
+      var name = typeof data.n === "string" ? data.n.replace(/\s+/g, " ").trim().slice(0, MAX_NAME) : "";
+      return { name: name, options: options };
+    } catch (e) { return null; }
+  }
+
+  var payload = (location.hash || "").replace(/^#/, "");
+  var wheel = payload ? decode(payload) : null;
+
+  $("spin").textContent = t.spin;
+  $("hint").textContent = t.hint;
+  $("pitch").textContent = t.pitch;
+  $("get").textContent = t.get;
+  $("get").href = PLAY;
+  $("private").textContent = t.priv;
+  $("privacy").textContent = t.privacy;
+
+  if (/Android/i.test(navigator.userAgent) && wheel) {
+    var open = $("open");
+    open.hidden = false;
+    open.textContent = t.open;
+    // Chrome and most Android browsers: opens Pilih if installed, otherwise goes to Play.
+    open.href = "intent://wheel?d=" + payload + "#Intent;scheme=pilih;package=" + PACKAGE +
+                ";S.browser_fallback_url=" + encodeURIComponent(PLAY) + ";end";
+  }
+
+  if (!wheel) {
+    $("name").textContent = t.title;
+    $("count").textContent = t.broken;
+    $("stage").hidden = true;
+    $("spin").hidden = true;
+    $("result").hidden = true;
+    return;
+  }
+
+  $("name").textContent = wheel.name || t.title;
+  document.title = (wheel.name || t.title) + " · Pilih";
+  $("count").textContent = t.options(wheel.options.length);
+
+  var canvas = $("wheel"), ctx = canvas.getContext("2d");
+  var n = wheel.options.length, sweep = 360 / n;
+  function sliceColor(i) {
+    var c = i % COLORS.length;
+    if (n > 1 && i === n - 1 && c === 0) c = COLORS.length / 2;
+    return COLORS[c];
+  }
+  function onColor(hex) {
+    var r = parseInt(hex.substr(1, 2), 16) / 255, g = parseInt(hex.substr(3, 2), 16) / 255, b = parseInt(hex.substr(5, 2), 16) / 255;
+    function lin(c) { return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+    return (0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)) > 0.35 ? "#1D1A24" : "#ffffff";
+  }
+  var rotation = 0;
+
+  function draw() {
+    var w = canvas.width, c = w / 2, R = w / 2 - 8, inner = R * 0.95;
+    ctx.clearRect(0, 0, w, w);
+    ctx.save();
+    ctx.fillStyle = "rgba(0,0,0,.12)"; ctx.beginPath(); ctx.arc(c, c + 6, R, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(c, c, R, 0, Math.PI * 2); ctx.fill();
+    ctx.translate(c, c);
+    ctx.rotate(rotation * Math.PI / 180);
+    var fontPx = n <= 4 ? 44 : n <= 8 ? 36 : n <= 14 ? 30 : n <= 24 ? 24 : 20;
+    for (var i = 0; i < n; i++) {
+      var a0 = (-90 + i * sweep) * Math.PI / 180, a1 = (-90 + (i + 1) * sweep) * Math.PI / 180;
+      ctx.fillStyle = sliceColor(i);
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, inner, a0, a1); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,.75)"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(inner * Math.cos(a0), inner * Math.sin(a0)); ctx.stroke();
+      ctx.save();
+      ctx.rotate((-90 + i * sweep + sweep / 2) * Math.PI / 180);
+      ctx.fillStyle = onColor(sliceColor(i));
+      ctx.font = "600 " + fontPx + "px -apple-system, Roboto, 'Noto Sans', sans-serif";
+      ctx.textAlign = "right"; ctx.textBaseline = "middle";
+      var label = wheel.options[i], max = inner * 0.64;
+      while (label.length > 1 && ctx.measureText(label).width > max) label = label.slice(0, -2) + "…";
+      ctx.fillText(label, inner * 0.9, 0);
+      ctx.restore();
+    }
+    ctx.restore();
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(c, c, R * 0.14, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--primary").trim() || "#6C4DFF";
+    ctx.beginPath(); ctx.arc(c, c, R * 0.075, 0, Math.PI * 2); ctx.fill();
+  }
+
+  function fairInt(max) {
+    var buf = new Uint32Array(1), limit = Math.floor(4294967296 / max) * max;
+    do { crypto.getRandomValues(buf); } while (buf[0] >= limit);
+    return buf[0] % max;
+  }
+  function fairFloat() { var buf = new Uint32Array(1); crypto.getRandomValues(buf); return buf[0] / 4294967296; }
+
+  var spinning = false, spun = false;
+  function spin() {
+    if (spinning) return;
+    spinning = true;
+    $("spin").disabled = true;
+    var result = $("result");
+    result.textContent = "";
+    var hint = document.createElement("small"); hint.textContent = t.spinning; result.appendChild(hint);
+
+    var winner = fairInt(n), at = (winner + 0.15 + fairFloat() * 0.7) * sweep;
+    // The pointer is at 12 o'clock; it reads the disc at angle (-rotation mod 360).
+    var current = ((rotation % 360) + 360) % 360;
+    var wanted = ((360 - at) % 360 + 360) % 360;
+    var turns = 5 + fairInt(3);
+    var delta = turns * 360 + ((wanted - current) % 360 + 360) % 360;
+    var start = rotation, startTime = null, duration = 4200 + fairInt(800);
+    rotation = current;
+    start = current;
+    function ease(x) { return 1 - Math.pow(1 - x, 4); }
+    function frame(ts) {
+      if (startTime === null) startTime = ts;
+      var p = Math.min(1, (ts - startTime) / duration);
+      rotation = start + delta * ease(p);
+      draw();
+      if (p < 1) { requestAnimationFrame(frame); return; }
+      spinning = false; spun = true;
+      $("spin").disabled = false;
+      $("spin").textContent = t.again;
+      result.textContent = "";
+      var says = document.createElement("small"); says.textContent = t.says;
+      var chip = document.createElement("div"); chip.className = "chip";
+      chip.style.background = sliceColor(winner); chip.style.color = onColor(sliceColor(winner));
+      chip.textContent = wheel.options[winner];
+      result.appendChild(says); result.appendChild(chip);
+      if (navigator.vibrate) navigator.vibrate(30);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  $("spin").addEventListener("click", spin);
+  canvas.addEventListener("click", spin);
+  draw();
+})();
+</script>
+</body>
+</html>
