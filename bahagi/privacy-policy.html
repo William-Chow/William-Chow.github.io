@@ -25,7 +25,7 @@
 <main>
 
 <h1>Bahagi — Privacy Policy</h1>
-<p class="meta">Effective 29 November 2026 · Developer: Will.ii.am · Contact:
+<p class="meta">Effective 8 December 2026 · Developer: Will.ii.am · Contact:
   <a href="mailto:work.dash10101@gmail.com">work.dash10101@gmail.com</a> ·
   <a href="#ms">Bahasa Melayu</a> · <a href="#zh">中文</a></p>
 
@@ -33,7 +33,8 @@
 service charge, SST and 5-sen rounding, and keep track of shared spending in groups (trips, housemates,
 events) until everyone has settled up. This policy explains what it does with information. In short:
 <strong>the names, bills and amounts you enter never leave your phone.</strong> The only data that goes
-over the internet is what the advertising SDK collects, described in section 3.</p>
+over the internet is what Google's advertising and on-device text-recognition libraries collect, described
+in sections 3 and 4. Receipt photos are read on your phone and are not uploaded.</p>
 
 <h2>1. What Bahagi keeps, and where</h2>
 <p>The names of the people you split with, bills and their items, group expenses, repayments, the
@@ -45,13 +46,29 @@ Google account, the same as for other apps.</p>
 number or the apps installed on your phone. Names are typed by you; the app does not look them up
 anywhere. Bahagi does not move money and never asks for bank, card or e-wallet logins.</p>
 
-<h2>2. Sharing a summary</h2>
-<p>When you tap <strong>Share</strong>, Bahagi hands a text summary (who pays what, and the payment
-details you saved, if any) to the app you choose, such as a chat app. Nothing is sent unless you do
-this.</p>
+<h2>2. Scanning a receipt and your payment QR</h2>
+<p>When you scan a receipt, you take one photo with your camera app or choose one with Android's photo
+picker; Bahagi sees only that photo. It reads the text <strong>on your phone</strong> with Google's ML Kit
+text recognition (provided through Google Play services) and shows you the dishes and amounts it found.
+The photo and its text are not uploaded. Bahagi keeps only the items you add to the bill; a photo taken
+for a scan is held in the app's temporary cache, which Android clears.</p>
+<p>If you add your DuitNow QR in Settings, you choose a screenshot with the photo picker and ML Kit
+barcode scanning finds the QR code on your phone. Bahagi saves the QR image in its private storage until
+you remove it, puts it on pictures you choose to share, and shows it full screen when you ask.</p>
 
-<h2>3. Advertising</h2>
-<p>Bahagi shows ads using the <strong>Google Mobile Ads SDK</strong> (AdMob). To serve and measure ads and
+<h2>3. Sharing a summary</h2>
+<p>When you tap <strong>Share picture</strong> or <strong>Share text</strong>, Bahagi hands the summary
+(who pays what, and the payment details and QR you saved, if any) to the app you choose, such as a chat
+app. A shared picture also carries a link to Bahagi on Google Play. Nothing is sent unless you do this.</p>
+
+<h2>4. Google libraries that use the internet</h2>
+<p><strong>ML Kit.</strong> To measure, maintain and improve its text and barcode recognition and to
+detect misuse, ML Kit sends Google diagnostic and usage information: device model and Android version,
+app and library versions, performance and error information, and a per-installation identifier. It does
+not send your photos or the text read from them. See
+<a href="https://developers.google.com/ml-kit/terms">developers.google.com/ml-kit/terms</a>.</p>
+<p><strong>Advertising.</strong>
+Bahagi shows ads using the <strong>Google Mobile Ads SDK</strong> (AdMob). To serve and measure ads and
 to prevent fraud, the SDK collects and shares with Google:</p>
 <ul>
   <li>your device's IP address, which may be used to estimate its general location;</li>
@@ -67,38 +84,39 @@ settings.</p>
 <p>How Google uses this data: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a> ·
 Google's privacy policy: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></p>
 
-<h2>4. Calculations</h2>
+<h2>5. Calculations</h2>
 <p>Bahagi works amounts out to the sen from the rates you enter. Service charge and SST rates differ
 between outlets, so check them against your receipt. Bahagi is not a payment service and is not
 affiliated with any bank, e-wallet or DuitNow.</p>
 
-<h2>5. Children</h2>
+<h2>6. Children</h2>
 <p>Bahagi is not directed at children under 13 and does not knowingly collect their information.</p>
 
-<h2>6. Deleting your data</h2>
+<h2>7. Deleting your data</h2>
 <p>Because your data is only on your device, you control it completely: delete a bill or group in the
-app, use <strong>Settings → Delete all data</strong>, or uninstall Bahagi or clear its storage in
+app, remove the payment QR in Settings, use <strong>Settings → Delete all data</strong>, or uninstall Bahagi or clear its storage in
 Android's settings.</p>
 
-<h2>7. Changes</h2>
+<h2>8. Changes</h2>
 <p>If this policy changes, the new version will be published at this address with a new effective
 date.</p>
 
-<h2>8. Contact</h2>
+<h2>9. Contact</h2>
 <p>Questions about this policy: <a href="mailto:work.dash10101@gmail.com">work.dash10101@gmail.com</a></p>
 
 <hr>
 
 <h1 id="ms" lang="ms">Bahagi — Dasar Privasi</h1>
 <div lang="ms">
-<p class="meta">Berkuat kuasa 29 November 2026 · Pembangun: Will.ii.am · Hubungi:
+<p class="meta">Berkuat kuasa 8 Disember 2026 · Pembangun: Will.ii.am · Hubungi:
   <a href="mailto:work.dash10101@gmail.com">work.dash10101@gmail.com</a></p>
 
 <p>Bahagi ialah aplikasi membahagi bil untuk Malaysia: bahagi bil restoran sama rata atau mengikut item
 dengan caj perkhidmatan, SST dan pembundaran 5 sen, dan jejaki perbelanjaan bersama dalam kumpulan
 (percutian, rakan serumah, majlis) sehingga semua orang selesai membayar. Ringkasnya: <strong>nama, bil dan
 jumlah yang anda masukkan tidak pernah meninggalkan telefon anda.</strong> Satu-satunya data yang dihantar
-melalui internet ialah yang dikumpul oleh SDK iklan (bahagian 3).</p>
+melalui internet ialah yang dikumpul oleh pustaka iklan dan pengecaman teks Google (bahagian 4). Gambar
+resit dibaca dalam telefon anda dan tidak dimuat naik.</p>
 
 <h2>1. Data yang disimpan</h2>
 <p>Nama orang yang anda kongsi bil, bil dan itemnya, perbelanjaan kumpulan, bayaran balik, butiran
@@ -108,31 +126,44 @@ dihidupkan, storan ini termasuk dalam sandaran ke akaun Google anda seperti apli
 meminta kebenaran untuk membaca kenalan, foto, fail, lokasi, SMS, nombor telefon atau senarai aplikasi
 anda. Bahagi tidak memindahkan wang dan tidak pernah meminta log masuk bank, kad atau e-dompet.</p>
 
-<h2>2. Berkongsi ringkasan</h2>
-<p>Apabila anda mengetik <strong>Kongsi</strong>, ringkasan teks (siapa bayar berapa, dan butiran
-pembayaran yang anda simpan, jika ada) diberikan kepada aplikasi yang anda pilih. Tiada apa-apa dihantar
-melainkan anda berbuat demikian.</p>
+<h2>2. Mengimbas resit dan QR bayaran anda</h2>
+<p>Apabila anda mengimbas resit, anda mengambil satu gambar dengan aplikasi kamera atau memilih satu
+dengan pemilih foto Android; Bahagi hanya melihat gambar itu. Teks dibaca <strong>dalam telefon
+anda</strong> dengan pengecaman teks Google ML Kit (melalui Google Play services). Gambar dan teksnya
+tidak dimuat naik. Bahagi hanya menyimpan item yang anda tambah ke bil. Jika anda menambah QR DuitNow
+dalam Tetapan, ML Kit mencari kod QR dalam tangkapan skrin yang anda pilih, dalam telefon anda; imej QR
+disimpan dalam storan peribadi aplikasi sehingga anda membuangnya.</p>
 
-<h2>3. Iklan</h2>
-<p>SDK Google Mobile Ads (AdMob) mengumpul dan berkongsi dengan Google: alamat IP (anggaran lokasi umum),
+<h2>3. Berkongsi ringkasan</h2>
+<p>Apabila anda mengetik <strong>Kongsi gambar</strong> atau <strong>Kongsi teks</strong>, ringkasan
+(siapa bayar berapa, dan butiran pembayaran serta QR yang anda simpan, jika ada) diberikan kepada
+aplikasi yang anda pilih. Gambar yang dikongsi juga mengandungi pautan ke Bahagi di Google Play. Tiada
+apa-apa dihantar melainkan anda berbuat demikian.</p>
+
+<h2>4. Pustaka Google yang menggunakan internet</h2>
+<p><strong>ML Kit</strong> menghantar maklumat diagnostik dan penggunaan kepada Google (model peranti,
+versi Android, versi aplikasi dan pustaka, prestasi dan ralat, serta pengecam setiap pemasangan) untuk
+mengukur, menyelenggara dan menambah baik perkhidmatannya. Ia tidak menghantar gambar anda atau teks
+yang dibaca daripadanya.</p>
+<p><strong>Iklan:</strong> SDK Google Mobile Ads (AdMob) mengumpul dan berkongsi dengan Google: alamat IP (anggaran lokasi umum),
 interaksi dengan aplikasi, maklumat diagnostik, dan pengecam peranti termasuk ID pengiklanan Android. Data
 ini disulitkan semasa penghantaran. Nama, bil, jumlah dan butiran pembayaran anda tidak pernah diberikan
 kepada SDK iklan. Pilihan privasi iklan boleh diubah di <strong>Tetapan → Pilihan privasi iklan</strong>;
 ID pengiklanan boleh ditetapkan semula dalam tetapan Android.</p>
 
-<h2>4. Pengiraan</h2>
+<h2>5. Pengiraan</h2>
 <p>Bahagi mengira jumlah hingga ke sen berdasarkan kadar yang anda masukkan. Kadar caj perkhidmatan dan
 SST berbeza antara premis; semak dengan resit anda. Bahagi bukan perkhidmatan pembayaran dan tidak
 bergabung dengan mana-mana bank, e-dompet atau DuitNow.</p>
 
-<h2>5. Kanak-kanak</h2>
+<h2>6. Kanak-kanak</h2>
 <p>Bahagi tidak ditujukan kepada kanak-kanak bawah 13 tahun.</p>
 
-<h2>6. Memadam data</h2>
-<p>Padam bil atau kumpulan dalam aplikasi, gunakan <strong>Tetapan → Padam semua data</strong>, atau
+<h2>7. Memadam data</h2>
+<p>Padam bil atau kumpulan dalam aplikasi, buang QR bayaran dalam Tetapan, gunakan <strong>Tetapan → Padam semua data</strong>, atau
 nyahpasang Bahagi atau kosongkan storannya dalam tetapan Android.</p>
 
-<h2>7. Hubungi</h2>
+<h2>8. Hubungi</h2>
 <p><a href="mailto:work.dash10101@gmail.com">work.dash10101@gmail.com</a></p>
 </div>
 
@@ -140,12 +171,12 @@ nyahpasang Bahagi atau kosongkan storannya dalam tetapan Android.</p>
 
 <h1 id="zh" lang="zh-Hans">Bahagi — 隐私政策</h1>
 <div lang="zh-Hans">
-<p class="meta">生效日期：2026 年 11 月 29 日 · 开发者：Will.ii.am · 联系：
+<p class="meta">生效日期：2026 年 12 月 8 日 · 开发者：Will.ii.am · 联系：
   <a href="mailto:work.dash10101@gmail.com">work.dash10101@gmail.com</a></p>
 
 <p>Bahagi 是马来西亚的分账应用：按人平分或逐项分摊餐厅账单（含服务费、SST 和 5 仙进位），并在群组（旅行、合租、活动）中记录共同开销，
-直到大家结清为止。简单来说：<strong>您输入的名字、账单和金额不会离开您的手机。</strong>唯一经网络传送的数据，是广告 SDK
-收集的数据（见第 3 节）。</p>
+直到大家结清为止。简单来说：<strong>您输入的名字、账单和金额不会离开您的手机。</strong>唯一经网络传送的数据，是 Google 广告组件和文字识别组件
+收集的数据（见第 4 节）。收据照片只在您的手机上识别，不会上传。</p>
 
 <h2>1. 保存什么、存在哪里</h2>
 <p>您输入的同伴名字、账单及其项目、群组开销、还款记录、在设置中填写的可选收款信息，以及各项设置，只存放在本应用在您设备上的私有存储中。
@@ -153,26 +184,34 @@ nyahpasang Bahagi atau kosongkan storannya dalam tetapan Android.</p>
 Google 账户。本应用不会请求读取您的联系人、照片、文件、位置、短信、电话号码或已安装应用列表的权限；名字由您自己输入。
 本应用不会转账，也从不索取银行、银行卡或电子钱包的登录资料。</p>
 
-<h2>2. 分享摘要</h2>
-<p>当您点「分享」时，本应用会把文字摘要（谁付多少，以及您保存的收款信息，如有）交给您选择的应用。除此之外不会发送任何内容。</p>
+<h2>2. 扫描收据和您的收款码</h2>
+<p>扫描收据时，您用相机应用拍一张照，或用 Android 的照片选择器选一张；本应用只看得到这一张照片。文字由 Google ML Kit
+文字识别（通过 Google Play 服务提供）<strong>在您的手机上</strong>读取，照片和识别出的文字都不会上传。本应用只保存您加入账单的项目。
+若您在设置中添加 DuitNow 收款码，ML Kit 会在您的手机上从您选的截图中找出二维码；收款码图片保存在本应用的私有存储中，直到您删除为止。</p>
 
-<h2>3. 广告</h2>
-<p>本应用通过 Google Mobile Ads SDK（AdMob）展示广告。为了投放和衡量广告、防止欺诈，该 SDK 会收集以下数据并与
+<h2>3. 分享摘要</h2>
+<p>当您点「分享图片」或「分享文字」时，本应用会把摘要（谁付多少，以及您保存的收款信息和收款码，如有）交给您选择的应用。
+分享的图片上还附有 Bahagi 在 Google Play 的链接。除此之外不会发送任何内容。</p>
+
+<h2>4. 会联网的 Google 组件</h2>
+<p><strong>ML Kit</strong> 会向 Google 发送诊断和使用信息（设备型号、Android 版本、应用和组件版本、性能和错误信息，以及每次安装的标识符），
+用于衡量、维护和改进其服务。它不会发送您的照片或从中识别出的文字。</p>
+<p><strong>广告：</strong>本应用通过 Google Mobile Ads SDK（AdMob）展示广告。为了投放和衡量广告、防止欺诈，该 SDK 会收集以下数据并与
 Google 共享：设备 IP 地址（可能用于估计大致位置）、与应用的互动、诊断信息，以及设备标识符（包括 Android
 广告 ID）。数据在传输中加密。<strong>您输入的名字、账单、金额和收款信息绝不会提供给广告 SDK。</strong>
 您可以在「设置 → 广告隐私选项」更改选择，也可以在 Android 设置中重置或删除广告 ID。</p>
 
-<h2>4. 计算说明</h2>
+<h2>5. 计算说明</h2>
 <p>本应用根据您输入的费率把金额算到分。各店的服务费和 SST 税率不同，请以收据为准。本应用不是支付服务，与任何银行、电子钱包或
 DuitNow 均无关联。</p>
 
-<h2>5. 儿童</h2>
+<h2>6. 儿童</h2>
 <p>本应用并非面向 13 岁以下儿童。</p>
 
-<h2>6. 删除数据</h2>
-<p>在应用内删除账单或群组、使用「设置 → 删除所有数据」，或卸载本应用、在 Android 设置中清除其存储，即可删除全部数据。</p>
+<h2>7. 删除数据</h2>
+<p>在应用内删除账单或群组、在设置中删除收款码、使用「设置 → 删除所有数据」，或卸载本应用、在 Android 设置中清除其存储，即可删除全部数据。</p>
 
-<h2>7. 联系</h2>
+<h2>8. 联系</h2>
 <p><a href="mailto:work.dash10101@gmail.com">work.dash10101@gmail.com</a></p>
 </div>
 
