@@ -1,0 +1,16 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.menu.my.pilih",
+      "sha256_cert_fingerprints": [
+        "9A:AE:82:54:10:B0:7F:55:F0:00:B3:9D:90:14:CE:6E:C7:7F:E4:CA:6D:B3:F7:51:09:5D:31:6D:27:9B:CA:1A",
+        "0E:60:17:14:B4:60:9E:2F:C9:40:0A:06:23:51:93:F5:56:5D:E5:BE:C3:73:FF:1A:DE:C0:8F:CC:91:CA:73:F1",
+        "AE:E6:A5:A7:2A:97:4A:15:A1:52:D4:AE:0E:FE:1D:77:4D:DD:0B:FA:14:B1:07:C2:84:E7:E5:72:48:8E:AC:8D"
+      ]
+    }
+  }
+]
