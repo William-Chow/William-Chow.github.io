@@ -25,20 +25,22 @@
 <main>
 
 <h1>Lobly — Privacy Policy</h1>
-<p class="meta">Effective 6 December 2026 · Developer: Dash101 Apps · Contact:
+<p class="meta">Effective 16 December 2026 · Developer: Dash101 Apps · Contact:
   <a href="mailto:work.dash10101@gmail.com">work.dash10101@gmail.com</a> ·
   <a href="#es">Español</a> · <a href="#pt">Português</a> · <a href="#id">Bahasa Indonesia</a> ·
-  <a href="#zh">中文</a> · <a href="#ms">Bahasa Melayu</a></p>
+  <a href="#zh">中文</a> · <a href="#ms">Bahasa Melayu</a> · <a href="#de">Deutsch</a> ·
+  <a href="#fr">Français</a> · <a href="#it">Italiano</a> · <a href="#sv">Svenska</a></p>
 
 <p>Lobly is a scorekeeper for pickleball, padel and tennis: a big tap-to-score board with the score call,
-an optional spoken score, match history and court rotation for open play. This policy explains what it
-does with information. In short: <strong>the matches and player names you enter never leave your
-phone.</strong> The only data that goes over the internet is what the advertising SDK collects, described
-in section 3.</p>
+an optional spoken score, match history, court rotation for open play, and Americano and round-robin
+tournaments. This policy explains what it does with information. In short: <strong>the matches,
+tournaments, scores and player names you enter stay on your phone unless you share a result
+yourself.</strong> The data that goes over the internet is what the advertising SDK collects (section 3)
+and basic usage statistics and crash reports (section 4), neither of which includes names or scores.</p>
 
 <h2>1. What Lobly keeps, and where</h2>
-<p>Team and player names, the rallies of each match, your match history, the open-play line and courts,
-and your settings are stored only in the app's private storage on your device. Lobly has no account, no
+<p>Team and player names, the rallies of each match, tournament rounds and results, your history, the
+open-play line and courts, and your settings are stored only in the app's private storage on your device. Lobly has no account, no
 login and no server, and it never uploads what you enter. If Android's own device backup is turned on,
 this storage is included in your backup to your Google account, the same as for other apps.</p>
 <p>Lobly does not ask for any permission to read your contacts, photos, files, location, microphone,
@@ -47,12 +49,14 @@ camera, SMS, phone number or the apps installed on your phone.</p>
 <h2>2. Spoken score and sharing</h2>
 <p>If you turn on <strong>Say the score</strong>, Lobly passes the score text to the text-to-speech engine
 already installed on your phone, which speaks it on the device. Lobly does not record or listen to
-anything. When you tap <strong>Share</strong> on a match, Lobly hands a text result to the app you choose;
-nothing is sent unless you do this.</p>
+anything. When you tap <strong>Share picture</strong> on a match or a tournament, Lobly draws a picture
+with the names and scores, keeps it in its own temporary storage, and hands it to the app you choose
+together with the same result as text and a link to Lobly on Google Play. Nothing is sent unless you do
+this, and the picture is replaced the next time you share.</p>
 
 <h2>3. Advertising</h2>
 <p>Lobly shows ads using the <strong>Google Mobile Ads SDK</strong> (AdMob). Ads never appear on the
-scoreboard while you play. Extra scoreboard colours can be unlocked for a day by choosing to watch a
+scoreboard or on a running tournament. Extra scoreboard colours can be unlocked for a day by choosing to watch a
 video ad; that ad is served the same way. To serve and measure ads and to prevent fraud, the SDK collects and shares
 with Google:</p>
 <ul>
@@ -68,36 +72,68 @@ Privacy options</strong>. You can reset or delete your advertising ID in Android
 <p>How Google uses this data: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a> ·
 Google's privacy policy: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></p>
 
-<h2>4. Rules</h2>
+<h2>4. Usage statistics and crash reports</h2>
+<p>Lobly uses <strong>Google Analytics for Firebase</strong>, <strong>Firebase Crashlytics</strong> and
+<strong>Firebase Remote Config</strong>, all provided by Google, to learn which features are used, to fix
+crashes and to switch features on or off.</p>
+<ul>
+  <li><strong>Usage statistics:</strong> a short, fixed list of actions: starting and ending a match or a
+  tournament (only the sport, the format, and whether it was played to the end), using the courts screen
+  or the spoken score, and opening the share sheet for a match or a tournament. With them come installs
+  and app opens, session length, app version, device model, Android version, language, country or region
+  (estimated from the IP address), an app instance ID and, where you allow it, the advertising ID.</li>
+  <li><strong>Crash reports:</strong> when Lobly crashes, the technical details of the crash (where in the
+  code it happened), the device model, Android version, app version, free memory and storage, and a random
+  installation ID.</li>
+  <li><strong>App settings (Remote Config):</strong> Lobly asks Firebase for a few settings, such as how
+  often ads may appear (never more often than the app itself allows) and whether a feature is switched on.
+  The request carries a random Firebase installation ID, the app version, language and country.</li>
+  <li><strong>Never sent:</strong> player or team names, scores, results, how many people play, or the
+  pictures you share.</li>
+</ul>
+<p>This data is encrypted in transit and is not used to identify you. Google keeps user-level usage
+statistics for at most 14 months and crash reports for 90 days.</p>
+<p><strong>Your choice:</strong> where the law requires consent (for example in the EEA, the UK and
+Switzerland), usage statistics are not collected until you have answered Google's consent form, and then
+only as far as your choices there allow; you can change them later from <strong>Settings → Privacy
+options</strong>. Crash reports are sent so the app can be kept working. Firebase and privacy:
+<a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a></p>
+
+<h2>5. Rules</h2>
 <p>Lobly is an independent app. It is not affiliated with or endorsed by any sports federation, league or
 tour. Scoring rules differ between events, so check the rules of yours.</p>
 
-<h2>5. Children</h2>
+<h2>6. Children</h2>
 <p>Lobly is not directed at children under 13 and does not knowingly collect their information.</p>
 
-<h2>6. Deleting your data</h2>
-<p>Because your data is only on your device, you control it completely: delete a match or use
+<h2>7. Deleting your data</h2>
+<p>What you enter is only on your device, so you control it completely: delete a match or a tournament or use
 <strong>Clear history</strong>, use <strong>Clear all players</strong> on the Courts tab, or uninstall Lobly
 or clear its storage in Android's settings.</p>
 
-<h2>7. Changes</h2>
+<h2>8. Changes</h2>
 <p>If this policy changes, the new version will be published at this address with a new effective
 date.</p>
 
-<h2>8. Contact</h2>
+<h2>9. Contact</h2>
 <p>Questions about this policy: <a href="mailto:work.dash10101@gmail.com">work.dash10101@gmail.com</a></p>
 
 <hr>
 
 <h1 id="es" lang="es">Lobly — Política de privacidad</h1>
 <div lang="es">
-<p class="meta">Vigente desde el 6 de diciembre de 2026 · Contacto:
+<p class="meta">Vigente desde el 16 de diciembre de 2026 · Contacto:
   <a href="mailto:work.dash10101@gmail.com">work.dash10101@gmail.com</a></p>
-<p>Lobly es un marcador para pickleball, pádel y tenis. <strong>Los partidos y nombres que introduces nunca
-salen de tu teléfono:</strong> se guardan solo en el almacenamiento privado de la app. No hay cuenta ni
+<p>Lobly es un marcador para pickleball, pádel y tenis. <strong>Los partidos, torneos y nombres que introduces
+se quedan en tu teléfono salvo que compartas un resultado:</strong> se guardan solo en el almacenamiento privado de la app. No hay cuenta ni
 servidor, y Lobly no pide permisos para leer contactos, fotos, archivos, ubicación, micrófono ni cámara.
 El marcador por voz usa el motor de texto a voz de tu teléfono, en el dispositivo. Compartir un resultado
-solo envía texto a la app que elijas.</p>
+solo envía la imagen y el texto a la app que elijas.</p>
+<p><strong>Estadísticas y fallos:</strong> Lobly usa Google Analytics para Firebase, Crashlytics y Remote
+Config. Envían qué deporte y qué función se usa, si se terminó y si se compartió, los detalles técnicos de
+los fallos, el modelo del dispositivo, la versión, el idioma, el país aproximado e identificadores de la
+instalación. <strong>Nunca se envían nombres ni marcadores.</strong> Donde la ley lo exige, las estadísticas
+solo se recogen con tu consentimiento.</p>
 <p><strong>Anuncios:</strong> Lobly muestra anuncios con el SDK de Google Mobile Ads (AdMob), nunca en el
 marcador durante el juego. El SDK recoge y comparte con Google la dirección IP (ubicación aproximada), la
 interacción con la app, datos de diagnóstico e identificadores del dispositivo, incluido el ID de
@@ -111,13 +147,18 @@ privacidad</strong>. Lobly no tiene relación con ninguna federación o liga. No
 
 <h1 id="pt" lang="pt-BR">Lobly — Política de privacidade</h1>
 <div lang="pt-BR">
-<p class="meta">Em vigor desde 6 de dezembro de 2026 · Contato:
+<p class="meta">Em vigor desde 16 de dezembro de 2026 · Contato:
   <a href="mailto:work.dash10101@gmail.com">work.dash10101@gmail.com</a></p>
-<p>O Lobly é um marcador de placar para pickleball, padel e tênis. <strong>As partidas e os nomes que você
-digita nunca saem do seu celular:</strong> ficam só no armazenamento privado do app. Não há conta nem
+<p>O Lobly é um marcador de placar para pickleball, padel e tênis. <strong>As partidas, os torneios e os nomes
+que você digita ficam no seu celular, a menos que você compartilhe um resultado:</strong> ficam só no armazenamento privado do app. Não há conta nem
 servidor, e o Lobly não pede permissão para ler contatos, fotos, arquivos, localização, microfone ou
 câmera. O placar falado usa o mecanismo de conversão de texto em voz do próprio celular. Compartilhar um
-resultado só envia texto para o app que você escolher.</p>
+resultado só envia a imagem e o texto para o app que você escolher.</p>
+<p><strong>Estatísticas e falhas:</strong> o Lobly usa o Google Analytics para Firebase, o Crashlytics e o
+Remote Config. Eles enviam qual esporte e qual função são usados, se foi até o fim e se foi compartilhado, os
+detalhes técnicos das falhas, o modelo do aparelho, a versão, o idioma, o país aproximado e identificadores da
+instalação. <strong>Nomes e placares nunca são enviados.</strong> Onde a lei exige, as estatísticas só são
+coletadas com o seu consentimento.</p>
 <p><strong>Anúncios:</strong> o Lobly exibe anúncios com o SDK Google Mobile Ads (AdMob), nunca no placar
 durante o jogo. O SDK coleta e compartilha com o Google o endereço IP (localização aproximada), a
 interação com o app, dados de diagnóstico e identificadores do aparelho, incluindo o ID de publicidade,
@@ -131,13 +172,17 @@ privacidade</strong>. O Lobly não tem vínculo com nenhuma federação ou liga.
 
 <h1 id="id" lang="id">Lobly — Kebijakan Privasi</h1>
 <div lang="id">
-<p class="meta">Berlaku sejak 6 Desember 2026 · Kontak:
+<p class="meta">Berlaku sejak 16 Desember 2026 · Kontak:
   <a href="mailto:work.dash10101@gmail.com">work.dash10101@gmail.com</a></p>
-<p>Lobly adalah pencatat skor untuk pickleball, padel, dan tenis. <strong>Pertandingan dan nama yang Anda
-masukkan tidak pernah keluar dari ponsel Anda:</strong> semuanya disimpan hanya di penyimpanan pribadi
+<p>Lobly adalah pencatat skor untuk pickleball, padel, dan tenis. <strong>Pertandingan, turnamen, dan nama
+yang Anda masukkan tetap di ponsel Anda kecuali Anda membagikan hasilnya:</strong> semuanya disimpan hanya di penyimpanan pribadi
 aplikasi. Tidak ada akun maupun server, dan Lobly tidak meminta izin membaca kontak, foto, file, lokasi,
 mikrofon, atau kamera. Skor suara memakai mesin teks-ke-ucapan bawaan ponsel. Membagikan hasil hanya
-mengirim teks ke aplikasi yang Anda pilih.</p>
+mengirim gambar dan teks ke aplikasi yang Anda pilih.</p>
+<p><strong>Statistik dan kerusakan:</strong> Lobly memakai Google Analytics for Firebase, Crashlytics, dan
+Remote Config. Yang dikirim: olahraga dan fitur yang dipakai, apakah selesai dan dibagikan, detail teknis
+kerusakan, model perangkat, versi, bahasa, perkiraan negara, dan pengenal instalasi. <strong>Nama dan skor
+tidak pernah dikirim.</strong> Jika diwajibkan hukum, statistik hanya dikumpulkan dengan persetujuan Anda.</p>
 <p><strong>Iklan:</strong> Lobly menampilkan iklan dengan Google Mobile Ads SDK (AdMob), tidak pernah di
 papan skor saat bermain. SDK mengumpulkan dan membagikan kepada Google alamat IP (perkiraan lokasi),
 interaksi dengan aplikasi, data diagnostik, dan pengenal perangkat termasuk ID iklan, terenkripsi saat
@@ -152,11 +197,14 @@ aplikasi.</p>
 
 <h1 id="zh" lang="zh-Hans">Lobly — 隐私政策</h1>
 <div lang="zh-Hans">
-<p class="meta">生效日期：2026 年 12 月 6 日 · 联系：
+<p class="meta">生效日期：2026 年 12 月 16 日 · 联系：
   <a href="mailto:work.dash10101@gmail.com">work.dash10101@gmail.com</a></p>
-<p>Lobly 是匹克球、板式网球（padel）和网球的计分工具。<strong>你输入的比赛和名字从不离开你的手机：</strong>
+<p>Lobly 是匹克球、板式网球（padel）和网球的计分工具。<strong>你输入的比赛、循环赛和名字都留在你的手机里，除非你自己分享结果：</strong>
 只保存在应用的私有存储中。没有账户，没有服务器；Lobly 不申请读取通讯录、照片、文件、位置、麦克风或相机的权限。
-语音报分使用手机自带的文字转语音引擎，在本机完成。分享结果只会把文字交给你选择的应用。</p>
+语音报分使用手机自带的文字转语音引擎，在本机完成。分享结果只会把图片和文字交给你选择的应用。</p>
+<p><strong>使用统计和崩溃报告：</strong>Lobly 使用 Google Analytics for Firebase、Crashlytics 和 Remote Config，
+会发送：用的是哪种运动、哪个功能、有没有打完、有没有分享；崩溃的技术细节；设备型号、版本、语言、大致所在国家和安装标识符。
+<strong>绝不发送名字和比分。</strong>法律要求时，只有在你同意后才会收集使用统计。</p>
 <p><strong>广告：</strong>Lobly 通过 Google Mobile Ads SDK（AdMob）展示广告，比赛计分板上从不显示广告。
 为展示和衡量广告、防止欺诈，SDK 会收集并与 Google 共享 IP 地址（大致位置）、应用互动、诊断信息和设备标识符（含广告 ID），
 传输过程加密。法律要求时，Lobly 会通过 Google 的同意表单征求同意，你可以在<strong>设置 → 隐私选项</strong>中更改。
@@ -167,13 +215,17 @@ Lobly 与任何体育协会或联赛无关，不面向 13 岁以下儿童。要�
 
 <h1 id="ms" lang="ms">Lobly — Dasar Privasi</h1>
 <div lang="ms">
-<p class="meta">Berkuat kuasa 6 Disember 2026 · Hubungi:
+<p class="meta">Berkuat kuasa 16 Disember 2026 · Hubungi:
   <a href="mailto:work.dash10101@gmail.com">work.dash10101@gmail.com</a></p>
-<p>Lobly ialah pencatat skor untuk pickleball, padel dan tenis. <strong>Perlawanan dan nama yang anda
-masukkan tidak pernah meninggalkan telefon anda:</strong> semuanya disimpan hanya dalam storan peribadi
+<p>Lobly ialah pencatat skor untuk pickleball, padel dan tenis. <strong>Perlawanan, kejohanan dan nama
+yang anda masukkan kekal dalam telefon anda kecuali anda berkongsi keputusan:</strong> semuanya disimpan hanya dalam storan peribadi
 aplikasi. Tiada akaun dan tiada pelayan, dan Lobly tidak meminta kebenaran membaca kenalan, foto, fail,
 lokasi, mikrofon atau kamera. Skor suara menggunakan enjin teks-ke-pertuturan telefon anda sendiri.
-Berkongsi keputusan hanya menghantar teks kepada aplikasi yang anda pilih.</p>
+Berkongsi keputusan hanya menghantar gambar dan teks kepada aplikasi yang anda pilih.</p>
+<p><strong>Statistik dan ranap:</strong> Lobly menggunakan Google Analytics for Firebase, Crashlytics dan
+Remote Config. Yang dihantar: sukan dan ciri yang digunakan, sama ada ia tamat dan dikongsi, butiran teknikal
+ranap, model peranti, versi, bahasa, anggaran negara dan pengecam pemasangan. <strong>Nama dan skor tidak
+pernah dihantar.</strong> Jika dikehendaki undang-undang, statistik hanya dikumpul dengan persetujuan anda.</p>
 <p><strong>Iklan:</strong> Lobly memaparkan iklan dengan SDK Google Mobile Ads (AdMob), tidak pernah pada
 papan skor semasa bermain. SDK mengumpul dan berkongsi dengan Google alamat IP (anggaran lokasi),
 interaksi dengan aplikasi, maklumat diagnostik dan pengecam peranti termasuk ID pengiklanan, disulitkan
@@ -182,6 +234,107 @@ undang, Lobly meminta persetujuan melalui borang Google; anda boleh mengubahnya 
 Pilihan privasi</strong>. Lobly tidak bergabung dengan mana-mana persekutuan atau liga dan tidak ditujukan
 kepada kanak-kanak bawah 13 tahun. Untuk memadam data, padam perlawanan, gunakan «Kosongkan sejarah» atau
 nyahpasang aplikasi.</p>
+</div>
+
+<hr>
+
+<h1 id="de" lang="de">Lobly — Datenschutzerklärung</h1>
+<div lang="de">
+<p class="meta">Gültig ab 16. Dezember 2026 · Kontakt:
+  <a href="mailto:work.dash10101@gmail.com">work.dash10101@gmail.com</a></p>
+<p>Lobly zählt Punkte für Pickleball, Padel und Tennis. <strong>Matches, Turniere und Namen, die du eingibst,
+bleiben auf deinem Telefon, außer du teilst selbst ein Ergebnis:</strong> Sie liegen nur im privaten Speicher
+der App. Es gibt kein Konto und keinen Server, und Lobly verlangt keinen Zugriff auf Kontakte, Fotos, Dateien,
+Standort, Mikrofon oder Kamera. Die Ansage nutzt die Sprachausgabe deines Telefons. Beim Teilen gehen Bild und
+Text nur an die App, die du auswählst.</p>
+<p><strong>Statistik und Abstürze:</strong> Lobly nutzt Google Analytics for Firebase, Crashlytics und Remote
+Config. Gesendet werden: welche Sportart und Funktion genutzt wurde, ob zu Ende gespielt und ob geteilt wurde,
+technische Details zu Abstürzen, Gerätemodell, Version, Sprache, ungefähres Land und Installationskennungen.
+<strong>Namen und Ergebnisse werden nie gesendet.</strong> Wo das Gesetz es verlangt, wird die Statistik erst
+mit deiner Einwilligung erfasst.</p>
+<p><strong>Werbung:</strong> Lobly zeigt Werbung über das Google Mobile Ads SDK (AdMob), nie auf der
+Anzeigetafel oder in einem laufenden Turnier. Das SDK erfasst IP-Adresse (ungefährer Standort), Interaktionen
+mit der App, Diagnosedaten und Gerätekennungen einschließlich der Werbe-ID und teilt sie verschlüsselt mit
+Google, um Werbung zu zeigen, zu messen und Betrug zu verhindern. Wo nötig, fragt Lobly über Googles
+Einwilligungsformular; ändern kannst du deine Wahl unter <strong>Einstellungen → Datenschutzoptionen</strong>.
+Lobly gehört zu keinem Verband und keiner Liga und richtet sich nicht an Kinder unter 13 Jahren. Zum Löschen:
+Matches oder Turniere löschen, „Verlauf löschen“ nutzen oder die App deinstallieren.</p>
+</div>
+
+<hr>
+
+<h1 id="fr" lang="fr">Lobly — Politique de confidentialité</h1>
+<div lang="fr">
+<p class="meta">En vigueur depuis le 16 décembre 2026 · Contact :
+  <a href="mailto:work.dash10101@gmail.com">work.dash10101@gmail.com</a></p>
+<p>Lobly compte les points au pickleball, au padel et au tennis. <strong>Les matchs, tournois et noms que vous
+saisissez restent sur votre téléphone, sauf si vous partagez vous-même un résultat :</strong> ils sont conservés
+uniquement dans l'espace privé de l'application. Il n'y a ni compte ni serveur, et Lobly ne demande pas l'accès
+aux contacts, photos, fichiers, position, micro ou appareil photo. L'annonce du score utilise la synthèse vocale
+du téléphone. Le partage envoie l'image et le texte uniquement à l'application que vous choisissez.</p>
+<p><strong>Statistiques et plantages :</strong> Lobly utilise Google Analytics pour Firebase, Crashlytics et
+Remote Config. Sont envoyés : le sport et la fonction utilisés, si la partie est allée à son terme et si elle a
+été partagée, les détails techniques des plantages, le modèle de l'appareil, la version, la langue, le pays
+approximatif et des identifiants d'installation. <strong>Les noms et les scores ne sont jamais
+envoyés.</strong> Là où la loi l'exige, les statistiques ne sont recueillies qu'avec votre consentement.</p>
+<p><strong>Publicité :</strong> Lobly affiche des publicités avec le SDK Google Mobile Ads (AdMob), jamais sur le
+tableau de score ni pendant un tournoi en cours. Le SDK recueille et partage avec Google, de façon chiffrée,
+l'adresse IP (position approximative), les interactions avec l'application, des données de diagnostic et des
+identifiants de l'appareil, dont l'identifiant publicitaire, pour afficher et mesurer les publicités et prévenir
+la fraude. Là où la loi l'exige, Lobly demande votre consentement avec le formulaire de Google ; vous pouvez le
+modifier dans <strong>Réglages → Options de confidentialité</strong>. Lobly n'est lié à aucune fédération ou
+ligue et ne s'adresse pas aux enfants de moins de 13 ans. Pour effacer vos données, supprimez des matchs ou des
+tournois, utilisez « Effacer l'historique » ou désinstallez l'application.</p>
+</div>
+
+<hr>
+
+<h1 id="it" lang="it">Lobly — Informativa sulla privacy</h1>
+<div lang="it">
+<p class="meta">In vigore dal 16 dicembre 2026 · Contatto:
+  <a href="mailto:work.dash10101@gmail.com">work.dash10101@gmail.com</a></p>
+<p>Lobly tiene il punteggio di pickleball, padel e tennis. <strong>Le partite, i tornei e i nomi che inserisci
+restano sul tuo telefono, a meno che tu non condivida un risultato:</strong> sono conservati solo nello spazio
+privato dell'app. Non ci sono account né server e Lobly non chiede l'accesso a contatti, foto, file, posizione,
+microfono o fotocamera. L'annuncio del punteggio usa la sintesi vocale del telefono. La condivisione invia
+immagine e testo solo all'app che scegli.</p>
+<p><strong>Statistiche e arresti anomali:</strong> Lobly usa Google Analytics per Firebase, Crashlytics e Remote
+Config. Vengono inviati: lo sport e la funzione usati, se si è giocato fino in fondo e se il risultato è stato
+condiviso, i dettagli tecnici degli arresti, il modello del dispositivo, la versione, la lingua, il paese
+approssimativo e identificatori dell'installazione. <strong>Nomi e punteggi non vengono mai inviati.</strong>
+Dove la legge lo richiede, le statistiche sono raccolte solo con il tuo consenso.</p>
+<p><strong>Pubblicità:</strong> Lobly mostra annunci con l'SDK Google Mobile Ads (AdMob), mai sul tabellone né
+durante un torneo in corso. L'SDK raccoglie e condivide con Google, in forma cifrata, l'indirizzo IP (posizione
+approssimativa), le interazioni con l'app, dati diagnostici e identificatori del dispositivo, incluso l'ID
+pubblicità, per mostrare e misurare gli annunci e prevenire le frodi. Dove la legge lo richiede, Lobly chiede il
+consenso con il modulo di Google; puoi modificarlo in <strong>Impostazioni → Opzioni privacy</strong>. Lobly non
+è collegata ad alcuna federazione o lega e non è rivolta ai minori di 13 anni. Per eliminare i dati, elimina
+partite o tornei, usa «Cancella cronologia» o disinstalla l'app.</p>
+</div>
+
+<hr>
+
+<h1 id="sv" lang="sv">Lobly — Integritetspolicy</h1>
+<div lang="sv">
+<p class="meta">Gäller från 16 december 2026 · Kontakt:
+  <a href="mailto:work.dash10101@gmail.com">work.dash10101@gmail.com</a></p>
+<p>Lobly räknar poäng i pickleball, padel och tennis. <strong>Matcher, turneringar och namn du skriver in
+stannar på din telefon, om du inte själv delar ett resultat:</strong> de sparas bara i appens privata utrymme.
+Det finns inget konto och ingen server, och Lobly ber inte om åtkomst till kontakter, foton, filer, plats,
+mikrofon eller kamera. Uppläsningen använder telefonens egen talsyntes. När du delar skickas bild och text bara
+till appen du väljer.</p>
+<p><strong>Statistik och krascher:</strong> Lobly använder Google Analytics for Firebase, Crashlytics och Remote
+Config. Det som skickas är vilken sport och funktion som används, om det spelades klart och om det delades,
+tekniska detaljer om krascher, enhetsmodell, version, språk, ungefärligt land och installations-id.
+<strong>Namn och resultat skickas aldrig.</strong> Där lagen kräver det samlas statistik in först med ditt
+samtycke.</p>
+<p><strong>Reklam:</strong> Lobly visar reklam med Google Mobile Ads SDK (AdMob), aldrig på resultattavlan eller
+i en pågående turnering. SDK:n samlar in IP-adress (ungefärlig plats), hur appen används, diagnosdata och
+enhets-id, inklusive annons-id, och delar dem krypterat med Google för att visa och mäta reklam och förhindra
+bedrägerier. Där lagen kräver det frågar Lobly via Googles samtyckesformulär; du kan ändra ditt val under
+<strong>Inställningar → Integritetsval</strong>. Lobly hör inte till något förbund eller någon liga och riktar
+sig inte till barn under 13 år. För att radera data: radera matcher eller turneringar, använd ”Rensa
+historiken” eller avinstallera appen.</p>
 </div>
 
 </main>
